@@ -204,7 +204,7 @@ defmodule Flop.Filter do
       Enum.reduce_while(value, [], fn {key, val}, acc ->
         case Integer.parse(key) do
           {key, ""} -> {:cont, [{key, val} | acc]}
-          _ -> :error
+          _ -> {:halt, :error}
         end
       end)
 
